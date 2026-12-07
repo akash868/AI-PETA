@@ -1,0 +1,1979 @@
+from datetime import datetime, timedelta
+from uuid import uuid4
+
+from sqlalchemy.orm import Session
+
+from app.core.database import SessionLocal
+from app.core.enums import (
+    AdaptiveDifficulty,
+    AIGenerationSource,
+    AINotificationType,
+    AIRecommendationStatus,
+    AIRecommendationType,
+    LearningActivityStatus,
+    LearningActivityType,
+    LearningPathItemStatus,
+    LearningPathStatus,
+    SkillGapClassification,
+)
+
+from app.models.student_profile_model import StudentProfile
+from app.models.student_course_assessment_model import (
+    StudentCourseAssessment,
+)
+
+from app.models.course_model import Course
+from app.models.coursemodule_model import CourseModule
+from app.models.lesson_model import Lesson
+from app.models.topic_model import Topic
+
+from app.models.module_topic_mapping_model import ModuleTopic
+from app.models.lesson_topic_mapping_model import LessonTopic
+
+from app.models.learning_activity_model import (
+    LearningActivity,
+)
+
+from app.models.student_adaptive_profile_model import (
+    LearningPace,
+    StudentAdaptiveProfile,
+)
+
+from app.models.adaptive_learning_record_model import (
+    AdaptiveLearningRecord,
+)
+
+from app.models.skill_gap_analysis_model import (
+    SkillGapAnalysis,
+)
+
+from app.models.skill_gap_item_model import (
+    SkillGapItem,
+)
+
+from app.models.ai_recommendation_model import (
+    AIRecommendation,
+)
+
+from app.models.ai_recommendation_update_model import (
+    AIRecommendationUpdate,
+)
+
+from app.models.ai_notification_model import (
+    AINotification,
+)
+
+from app.models.learning_path_model import (
+    LearningPath,
+)
+
+from app.models.learning_path_item_model import (
+    LearningPathItem,
+)
+
+
+# ============================================================
+# Configuration
+# ============================================================
+
+SEED_PREFIX = "[SPRINT5_TEST]"
+
+
+# ============================================================
+# 1. GET EXISTING STUDENT
+# ============================================================
+
+def get_student(db: Session) -> StudentProfile:
+    """
+    Get an existing student who is already enrolled in a course.
+
+    We intentionally don't create a new student because all Sprint 5
+    data should belong to a real existing student.
+    """
+
+    student = (
+        db.query(StudentProfile)
+        .join(
+            StudentCourseAssessment,
+            StudentCourseAssessment.student_profile_id
+            == StudentProfile.id,
+        )
+        .first()
+    )
+
+    if not student:
+        raise RuntimeError(
+            "No enrolled student found. "
+            "Please create/enroll a student first."
+        )
+
+    return student
+
+
+# ============================================================
+# 2. GET STUDENT'S ENROLLED COURSE
+# ============================================================
+
+def get_student_course(
+    db: Session,
+    student_id: str,
+) -> Course:
+
+    assessment = (
+        db.query(StudentCourseAssessment)
+        .filter(
+            StudentCourseAssessment.student_profile_id
+            == student_id
+        )
+        .first()
+    )
+
+    if not assessment:
+        raise RuntimeError(
+            "Student does not have an enrolled course."
+        )
+
+    course = (
+        db.query(Course)
+        .filter(
+            Course.id == assessment.course_id
+        )
+        .first()
+    )
+
+    if not course:
+        raise RuntimeError(
+            "The student's assigned course was not found."
+        )
+
+    return course
+
+
+# ============================================================
+# 3. GET EXISTING MODULES
+# ============================================================
+
+def get_modules(
+    db: Session,
+    course_id: str,
+) -> list[CourseModule]:
+
+    return (
+        db.query(CourseModule)
+        .filter(
+            CourseModule.course_id == course_id
+        )
+        .order_by(
+            CourseModule.display_order.asc()
+        )
+        .all()
+    )
+
+
+# ============================================================
+# 4. GET EXISTING LESSONS
+# ============================================================
+
+def get_lessons(
+    db: Session,
+    module_ids: list[str],
+) -> list[Lesson]:
+
+    if not module_ids:
+        return []
+
+    return (
+        db.query(Lesson)
+        .filter(
+            Lesson.module_id.in_(module_ids)
+        )
+        .order_by(
+            Lesson.module_id.asc(),
+            Lesson.display_order.asc(),
+        )
+        .all()
+    )
+
+
+# ============================================================
+# 5. CREATE TOPICS
+# ============================================================
+
+def create_topics(
+    db: Session,
+    course: Course,
+) -> list[Topic]:
+    """
+    Create Sprint 5 test topics.
+
+    Topics are generated here to simulate the topics that would
+    normally be generated by AI.
+
+    We use a marker in the name so the seed data can be identified.
+    """
+
+    existing_topics = (
+        db.query(Topic)
+        .filter(
+            Topic.name.like(
+                f"{SEED_PREFIX}%"
+            )
+        )
+        .order_by(
+            Topic.display_order.asc()
+        )
+        .all()
+    )
+
+    if existing_topics:
+        print(
+            f"Found {len(existing_topics)} existing "
+            "Sprint 5 test topics."
+        )
+
+        return existing_topics
+
+    topic_definitions = [
+        (
+            "Programming Fundamentals",
+            "Understand the fundamental concepts "
+            "of programming.",
+        ),
+        (
+            "Variables and Data Types",
+            "Learn variables, primitive data types "
+            "and type conversion.",
+        ),
+        (
+            "Conditional Statements",
+            "Understand conditions and decision making "
+            "using conditional statements.",
+        ),
+        (
+            "Loops",
+            "Learn iteration using for and while loops.",
+        ),
+        (
+            "Functions",
+            "Understand functions, parameters and "
+            "return values.",
+        ),
+    ]
+
+    topics: list[Topic] = []
+
+    for index, (
+        name,
+        description,
+    ) in enumerate(
+        topic_definitions,
+        start=1,
+    ):
+
+        topic = Topic(
+            id=str(uuid4()),
+
+            course_id=course.id,
+
+            name=f"{SEED_PREFIX} {name}",
+
+            description=description,
+
+            display_order=index,
+
+            is_active=True,
+        )
+
+        db.add(topic)
+
+        topics.append(topic)
+
+    db.flush()
+
+    print(
+        f"Created {len(topics)} Sprint 5 topics."
+    )
+
+    return topics
+
+
+# ============================================================
+# 6. MODULE-TOPIC MAPPING
+# ============================================================
+
+def create_module_topic_mappings(
+    db: Session,
+    modules: list[CourseModule],
+    topics: list[Topic],
+):
+    """
+    Connect the generated topics to existing modules.
+
+    A topic can be connected to multiple modules.
+
+    Existing mappings are preserved.
+    """
+
+    if not modules or not topics:
+        return
+
+    module_ids = [
+        module.id
+        for module in modules
+    ]
+
+    topic_ids = [
+        topic.id
+        for topic in topics
+    ]
+
+    existing_rows = (
+        db.query(ModuleTopic)
+        .filter(
+            ModuleTopic.module_id.in_(module_ids),
+            ModuleTopic.topic_id.in_(topic_ids),
+        )
+        .all()
+    )
+
+    existing_pairs = {
+        (
+            row.module_id,
+            row.topic_id,
+        )
+        for row in existing_rows
+    }
+
+    # --------------------------------------------------------
+    # Map every module to at least one topic.
+    # --------------------------------------------------------
+
+    for module_index, module in enumerate(
+        modules
+    ):
+
+        topic = topics[
+            module_index % len(topics)
+        ]
+
+        pair = (
+            module.id,
+            topic.id,
+        )
+
+        if pair in existing_pairs:
+            continue
+
+        db.add(
+            ModuleTopic(
+                module_id=module.id,
+
+                topic_id=topic.id,
+
+                display_order=1,
+            )
+        )
+
+        existing_pairs.add(pair)
+
+    # --------------------------------------------------------
+    # Also create some many-to-many relationships.
+    #
+    # This gives us realistic data where a topic can appear
+    # in more than one module.
+    # --------------------------------------------------------
+
+    if len(modules) >= 2 and len(topics) >= 3:
+
+        additional_mappings = [
+            (modules[0], topics[1]),
+            (modules[1], topics[2]),
+        ]
+
+        for module, topic in additional_mappings:
+
+            pair = (
+                module.id,
+                topic.id,
+            )
+
+            if pair in existing_pairs:
+                continue
+
+            db.add(
+                ModuleTopic(
+                    module_id=module.id,
+
+                    topic_id=topic.id,
+
+                    display_order=2,
+                )
+            )
+
+            existing_pairs.add(pair)
+
+    db.flush()
+
+
+# ============================================================
+# 7. LESSON-TOPIC MAPPING
+# ============================================================
+
+def create_lesson_topic_mappings(
+    db: Session,
+    lessons: list[Lesson],
+    topics: list[Topic],
+):
+    """
+    Connect lessons to topics.
+
+    A lesson can contribute to multiple topics.
+
+    Existing mappings are preserved.
+    """
+
+    if not lessons or not topics:
+        return
+
+    lesson_ids = [
+        lesson.id
+        for lesson in lessons
+    ]
+
+    topic_ids = [
+        topic.id
+        for topic in topics
+    ]
+
+    existing_rows = (
+        db.query(LessonTopic)
+        .filter(
+            LessonTopic.lesson_id.in_(lesson_ids),
+            LessonTopic.topic_id.in_(topic_ids),
+        )
+        .all()
+    )
+
+    existing_pairs = {
+        (
+            row.lesson_id,
+            row.topic_id,
+        )
+        for row in existing_rows
+    }
+
+    # --------------------------------------------------------
+    # Every lesson gets one topic.
+    # --------------------------------------------------------
+
+    for lesson_index, lesson in enumerate(
+        lessons
+    ):
+
+        topic = topics[
+            lesson_index % len(topics)
+        ]
+
+        pair = (
+            lesson.id,
+            topic.id,
+        )
+
+        if pair in existing_pairs:
+            continue
+
+        db.add(
+            LessonTopic(
+                lesson_id=lesson.id,
+
+                topic_id=topic.id,
+            )
+        )
+
+        existing_pairs.add(pair)
+
+    # --------------------------------------------------------
+    # Make some lessons contribute to a second topic.
+    # --------------------------------------------------------
+
+    if len(lessons) >= 2 and len(topics) >= 3:
+
+        additional_mappings = [
+            (lessons[0], topics[1]),
+            (lessons[1], topics[2]),
+        ]
+
+        for lesson, topic in additional_mappings:
+
+            pair = (
+                lesson.id,
+                topic.id,
+            )
+
+            if pair in existing_pairs:
+                continue
+
+            db.add(
+                LessonTopic(
+                    lesson_id=lesson.id,
+
+                    topic_id=topic.id,
+                )
+            )
+
+            existing_pairs.add(pair)
+
+    db.flush()
+
+
+# ============================================================
+# 8. LEARNING ACTIVITIES
+# ============================================================
+
+def create_learning_activities(
+    db: Session,
+    student: StudentProfile,
+    modules: list[CourseModule],
+    topics: list[Topic],
+):
+    """
+    Create realistic activity history for the student.
+
+    MODULE:
+        completed
+
+    TOPIC:
+        completed
+        in progress
+        completed
+    """
+
+    existing = (
+        db.query(LearningActivity)
+        .filter(
+            LearningActivity.student_profile_id
+            == student.id
+        )
+        .first()
+    )
+
+    if existing:
+        print(
+            "Learning activities already exist. "
+            "Skipping."
+        )
+        return
+
+    now = datetime.utcnow()
+
+    # --------------------------------------------------------
+    # Module activity
+    # --------------------------------------------------------
+
+    if modules:
+
+        db.add(
+            LearningActivity(
+                student_profile_id=student.id,
+
+                activity_type=(
+                    LearningActivityType.MODULE
+                ),
+
+                status=(
+                    LearningActivityStatus.COMPLETED
+                ),
+
+                module_id=modules[0].id,
+
+                topic_id=None,
+
+                started_at=(
+                    now - timedelta(days=7)
+                ),
+
+                completed_at=(
+                    now - timedelta(days=7)
+                ),
+
+                time_spent_seconds=2400,
+            )
+        )
+
+    # --------------------------------------------------------
+    # Topic completed
+    # --------------------------------------------------------
+
+    if topics:
+
+        db.add(
+            LearningActivity(
+                student_profile_id=student.id,
+
+                activity_type=(
+                    LearningActivityType.TOPIC
+                ),
+
+                status=(
+                    LearningActivityStatus.COMPLETED
+                ),
+
+                module_id=None,
+
+                topic_id=topics[0].id,
+
+                started_at=(
+                    now - timedelta(days=5)
+                ),
+
+                completed_at=(
+                    now - timedelta(days=5)
+                ),
+
+                time_spent_seconds=1200,
+            )
+        )
+
+    # --------------------------------------------------------
+    # Topic in progress
+    # --------------------------------------------------------
+
+    if len(topics) > 1:
+
+        db.add(
+            LearningActivity(
+                student_profile_id=student.id,
+
+                activity_type=(
+                    LearningActivityType.TOPIC
+                ),
+
+                status=(
+                    LearningActivityStatus.IN_PROGRESS
+                ),
+
+                module_id=None,
+
+                topic_id=topics[1].id,
+
+                started_at=(
+                    now - timedelta(hours=4)
+                ),
+
+                completed_at=None,
+
+                time_spent_seconds=540,
+            )
+        )
+
+    # --------------------------------------------------------
+    # Another completed topic
+    # --------------------------------------------------------
+
+    if len(topics) > 2:
+
+        db.add(
+            LearningActivity(
+                student_profile_id=student.id,
+
+                activity_type=(
+                    LearningActivityType.TOPIC
+                ),
+
+                status=(
+                    LearningActivityStatus.COMPLETED
+                ),
+
+                module_id=None,
+
+                topic_id=topics[2].id,
+
+                started_at=(
+                    now - timedelta(days=2)
+                ),
+
+                completed_at=(
+                    now - timedelta(days=2)
+                ),
+
+                time_spent_seconds=1500,
+            )
+        )
+
+    db.flush()
+
+
+# ============================================================
+# 9. STUDENT ADAPTIVE PROFILE
+# ============================================================
+
+def create_adaptive_profile(
+    db: Session,
+    student: StudentProfile,
+):
+
+    profile = (
+        db.query(StudentAdaptiveProfile)
+        .filter(
+            StudentAdaptiveProfile.student_profile_id
+            == student.id
+        )
+        .first()
+    )
+
+    if profile:
+
+        print(
+            "Adaptive profile already exists. "
+            "Updating test values."
+        )
+
+        profile.current_difficulty = (
+            AdaptiveDifficulty.INTERMEDIATE
+        )
+
+        profile.recommended_difficulty = (
+            AdaptiveDifficulty.ADVANCED
+        )
+
+        profile.recent_quiz_score = 72.5
+
+        profile.lesson_completion_rate = 68.0
+
+        profile.learning_pace = LearningPace.MODERATE
+
+        profile.evaluated_at = datetime.utcnow()
+
+        db.flush()
+
+        return profile
+
+    profile = StudentAdaptiveProfile(
+
+        student_profile_id=student.id,
+
+        current_difficulty=(
+            AdaptiveDifficulty.INTERMEDIATE
+        ),
+
+        recommended_difficulty=(
+            AdaptiveDifficulty.ADVANCED
+        ),
+
+        recent_quiz_score=72.5,
+
+        lesson_completion_rate=68.0,
+
+        learning_pace=LearningPace.MODERATE,
+
+        evaluated_at=datetime.utcnow(),
+    )
+
+    db.add(profile)
+
+    db.flush()
+
+    return profile
+
+
+# ============================================================
+# 10. ADAPTIVE LEARNING RECORDS
+# ============================================================
+
+def create_adaptive_records(
+    db: Session,
+    student: StudentProfile,
+):
+
+    existing_count = (
+        db.query(AdaptiveLearningRecord)
+        .filter(
+            AdaptiveLearningRecord.student_profile_id
+            == student.id
+        )
+        .count()
+    )
+
+    if existing_count:
+
+        print(
+            "Adaptive learning records already exist. "
+            "Skipping."
+        )
+
+        return
+
+    now = datetime.utcnow()
+
+    records = [
+
+        AdaptiveLearningRecord(
+            student_profile_id=student.id,
+
+            previous_difficulty=None,
+
+            current_difficulty=(
+                AdaptiveDifficulty.BEGINNER
+            ),
+
+            recommended_difficulty=(
+                AdaptiveDifficulty.BEGINNER
+            ),
+
+            reason=(
+                f"{SEED_PREFIX} Initial "
+                "adaptive evaluation."
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            evaluated_at=(
+                now - timedelta(days=10)
+            ),
+        ),
+
+        AdaptiveLearningRecord(
+            student_profile_id=student.id,
+
+            previous_difficulty=(
+                AdaptiveDifficulty.BEGINNER
+            ),
+
+            current_difficulty=(
+                AdaptiveDifficulty.BEGINNER
+            ),
+
+            recommended_difficulty=(
+                AdaptiveDifficulty.INTERMEDIATE
+            ),
+
+            reason=(
+                f"{SEED_PREFIX} Student demonstrated "
+                "consistent learning performance."
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            evaluated_at=(
+                now - timedelta(days=5)
+            ),
+        ),
+
+        AdaptiveLearningRecord(
+            student_profile_id=student.id,
+
+            previous_difficulty=(
+                AdaptiveDifficulty.BEGINNER
+            ),
+
+            current_difficulty=(
+                AdaptiveDifficulty.INTERMEDIATE
+            ),
+
+            recommended_difficulty=(
+                AdaptiveDifficulty.ADVANCED
+            ),
+
+            reason=(
+                f"{SEED_PREFIX} Recent performance "
+                "indicates readiness for advanced content."
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            evaluated_at=(
+                now - timedelta(days=1)
+            ),
+        ),
+    ]
+
+    db.add_all(records)
+
+    db.flush()
+
+
+# ============================================================
+# 11. SKILL GAP ANALYSIS
+# ============================================================
+
+def create_skill_gap_analysis(
+    db: Session,
+    student: StudentProfile,
+    topics: list[Topic],
+):
+
+    analysis = (
+        db.query(SkillGapAnalysis)
+        .filter(
+            SkillGapAnalysis.student_profile_id
+            == student.id
+        )
+        .order_by(
+            SkillGapAnalysis.generated_at.desc()
+        )
+        .first()
+    )
+
+    if not analysis:
+
+        analysis = SkillGapAnalysis(
+
+            student_profile_id=student.id,
+
+            overall_mastery_percentage=72.50,
+
+            skill_gap_percentage=27.50,
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            generated_at=datetime.utcnow(),
+        )
+
+        db.add(analysis)
+
+        db.flush()
+
+    # --------------------------------------------------------
+    # Existing items
+    # --------------------------------------------------------
+
+    existing_items = (
+        db.query(SkillGapItem)
+        .filter(
+            SkillGapItem.skill_gap_analysis_id
+            == analysis.id
+        )
+        .all()
+    )
+
+    existing_topic_ids = {
+        item.topic_id
+        for item in existing_items
+    }
+
+    mastery_values = [
+        92.0,
+        78.0,
+        55.0,
+        42.0,
+        65.0,
+    ]
+
+    classifications = [
+        SkillGapClassification.STRONG,
+        SkillGapClassification.DEVELOPING,
+        SkillGapClassification.DEVELOPING,
+        SkillGapClassification.WEAK,
+        SkillGapClassification.DEVELOPING,
+    ]
+
+    for index, topic in enumerate(
+        topics[:5]
+    ):
+
+        if topic.id in existing_topic_ids:
+            continue
+
+        db.add(
+            SkillGapItem(
+
+                skill_gap_analysis_id=analysis.id,
+
+                topic_id=topic.id,
+
+                mastery_percentage=(
+                    mastery_values[index]
+                ),
+
+                classification=(
+                    classifications[index]
+                ),
+            )
+        )
+
+    db.flush()
+
+    return analysis
+
+
+# ============================================================
+# 12. AI RECOMMENDATIONS
+# ============================================================
+
+def create_recommendations(
+    db: Session,
+    student: StudentProfile,
+    course: Course,
+    topics: list[Topic],
+    lessons: list[Lesson],
+):
+
+    existing = (
+        db.query(AIRecommendation)
+        .filter(
+            AIRecommendation.student_profile_id
+            == student.id,
+
+            AIRecommendation.title.like(
+                f"{SEED_PREFIX}%"
+            ),
+        )
+        .all()
+    )
+
+    if existing:
+
+        print(
+            "AI recommendations already exist. "
+            "Skipping."
+        )
+
+        return existing
+
+    recommendations = []
+
+    batch_id = (
+        f"{SEED_PREFIX}-BATCH-001"
+    )
+
+    # --------------------------------------------------------
+    # Topic recommendation
+    # --------------------------------------------------------
+
+    if topics:
+
+        recommendation = AIRecommendation(
+
+            student_profile_id=student.id,
+
+            recommendation_type=(
+                AIRecommendationType.TOPIC
+            ),
+
+            course_id=course.id,
+
+            lesson_id=None,
+
+            topic_id=topics[0].id,
+
+            batch_id=batch_id,
+
+            title=(
+                f"{SEED_PREFIX} Practice "
+                f"{topics[0].name}"
+            ),
+
+            reason=(
+                "Additional practice is recommended "
+                "based on the student's current "
+                "skill-gap analysis."
+            ),
+
+            priority=1,
+
+            status=(
+                AIRecommendationStatus.PENDING
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            generated_at=datetime.utcnow(),
+        )
+
+        db.add(recommendation)
+
+        recommendations.append(
+            recommendation
+        )
+
+    # --------------------------------------------------------
+    # Lesson recommendation
+    # --------------------------------------------------------
+
+    if lessons:
+
+        recommendation = AIRecommendation(
+
+            student_profile_id=student.id,
+
+            recommendation_type=(
+                AIRecommendationType.LESSON
+            ),
+
+            course_id=course.id,
+
+            lesson_id=lessons[0].id,
+
+            topic_id=(
+                topics[0].id
+                if topics
+                else None
+            ),
+
+            batch_id=batch_id,
+
+            title=(
+                f"{SEED_PREFIX} Complete "
+                f"{lessons[0].lesson_title}"
+            ),
+
+            reason=(
+                "This lesson can strengthen "
+                "the identified skill gap."
+            ),
+
+            priority=2,
+
+            status=(
+                AIRecommendationStatus.PENDING
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            generated_at=datetime.utcnow(),
+        )
+
+        db.add(recommendation)
+
+        recommendations.append(
+            recommendation
+        )
+
+    # --------------------------------------------------------
+    # Revision recommendation
+    # --------------------------------------------------------
+
+    if topics:
+
+        revision_topic = (
+            topics[1]
+            if len(topics) > 1
+            else topics[0]
+        )
+
+        recommendation = AIRecommendation(
+
+            student_profile_id=student.id,
+
+            recommendation_type=(
+                AIRecommendationType.REVISION
+            ),
+
+            course_id=course.id,
+
+            lesson_id=None,
+
+            topic_id=revision_topic.id,
+
+            batch_id=batch_id,
+
+            title=(
+                f"{SEED_PREFIX} Revise "
+                f"{revision_topic.name}"
+            ),
+
+            reason=(
+                "Revision will reinforce previously "
+                "learned concepts."
+            ),
+
+            priority=3,
+
+            status=(
+                AIRecommendationStatus.VIEWED
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            generated_at=(
+                datetime.utcnow()
+                - timedelta(hours=2)
+            ),
+        )
+
+        db.add(recommendation)
+
+        recommendations.append(
+            recommendation
+        )
+
+    # --------------------------------------------------------
+    # Practice quiz recommendation
+    # --------------------------------------------------------
+
+    if topics:
+
+        recommendation = AIRecommendation(
+
+            student_profile_id=student.id,
+
+            recommendation_type=(
+                AIRecommendationType.PRACTICE_QUIZ
+            ),
+
+            course_id=course.id,
+
+            lesson_id=None,
+
+            topic_id=topics[-1].id,
+
+            batch_id=batch_id,
+
+            title=(
+                f"{SEED_PREFIX} Take a "
+                "practice quiz"
+            ),
+
+            reason=(
+                "A practice quiz will help measure "
+                "the student's understanding."
+            ),
+
+            priority=4,
+
+            status=(
+                AIRecommendationStatus.ACCEPTED
+            ),
+
+            generation_source=(
+                AIGenerationSource.STATIC
+            ),
+
+            generated_at=(
+                datetime.utcnow()
+                - timedelta(days=1)
+            ),
+        )
+
+        db.add(recommendation)
+
+        recommendations.append(
+            recommendation
+        )
+
+    # --------------------------------------------------------
+    # Course recommendation
+    # --------------------------------------------------------
+
+    recommendation = AIRecommendation(
+
+        student_profile_id=student.id,
+
+        recommendation_type=(
+            AIRecommendationType.COURSE
+        ),
+
+        course_id=course.id,
+
+        lesson_id=None,
+
+        topic_id=None,
+
+        batch_id=batch_id,
+
+        title=(
+            f"{SEED_PREFIX} Continue "
+            f"{course.title}"
+        ),
+
+        reason=(
+            "Continue the current course to "
+            "maintain learning progress."
+        ),
+
+        priority=5,
+
+        status=(
+            AIRecommendationStatus.COMPLETED
+        ),
+
+        generation_source=(
+            AIGenerationSource.STATIC
+        ),
+
+        generated_at=(
+            datetime.utcnow()
+            - timedelta(days=2)
+        ),
+    )
+
+    db.add(recommendation)
+
+    recommendations.append(
+        recommendation
+    )
+
+    db.flush()
+
+    return recommendations
+
+
+# ============================================================
+# 13. AI RECOMMENDATION UPDATES
+# ============================================================
+
+def create_recommendation_updates(
+    db: Session,
+    student: StudentProfile,
+    recommendations: list[AIRecommendation],
+):
+
+    for recommendation in recommendations:
+
+        existing = (
+            db.query(AIRecommendationUpdate)
+            .filter(
+                AIRecommendationUpdate.recommendation_id
+                == recommendation.id
+            )
+            .first()
+        )
+
+        if existing:
+            continue
+
+        db.add(
+            AIRecommendationUpdate(
+
+                student_profile_id=student.id,
+
+                recommendation_id=recommendation.id,
+
+                change_description=(
+                    f"{SEED_PREFIX} Recommendation "
+                    "generated after adaptive evaluation."
+                ),
+
+                reason=(
+                    "Student performance and skill-gap "
+                    "analysis triggered this recommendation."
+                ),
+
+                generation_source=(
+                    AIGenerationSource.STATIC
+                ),
+            )
+        )
+
+    db.flush()
+
+
+# ============================================================
+# 14. AI NOTIFICATIONS
+# ============================================================
+
+def create_notifications(
+    db: Session,
+    student: StudentProfile,
+    recommendations: list[AIRecommendation],
+):
+
+    # --------------------------------------------------------
+    # Recommendation notifications
+    # --------------------------------------------------------
+
+    for index, recommendation in enumerate(
+        recommendations
+    ):
+
+        existing = (
+            db.query(AINotification)
+            .filter(
+                AINotification.student_profile_id
+                == student.id,
+
+                AINotification.recommendation_id
+                == recommendation.id,
+            )
+            .first()
+        )
+
+        if existing:
+            continue
+
+        is_read = (
+            index == len(recommendations) - 1
+        )
+
+        db.add(
+            AINotification(
+
+                student_profile_id=student.id,
+                user_id=student.user_id,
+                notification_type=(
+                    AINotificationType.NEW_RECOMMENDATION
+                ),
+
+                recommendation_id=recommendation.id,
+
+                title=(
+                    "New AI Learning Recommendation"
+                ),
+
+                message=(
+                    recommendation.title.replace(
+                        f"{SEED_PREFIX} ",
+                        "",
+                    )
+                ),
+
+                is_read=is_read,
+
+                read_at=(
+                    datetime.utcnow()
+                    if is_read
+                    else None
+                ),
+            )
+        )
+
+    # --------------------------------------------------------
+    # Learning path updated
+    # --------------------------------------------------------
+
+    existing_path_notification = (
+        db.query(AINotification)
+        .filter(
+            AINotification.student_profile_id
+            == student.id,
+
+            AINotification.notification_type
+            == AINotificationType.LEARNING_PATH_UPDATED,
+        )
+        .first()
+    )
+
+    if not existing_path_notification:
+
+        db.add(
+            AINotification(
+
+                student_profile_id=student.id,
+                user_id=student.user_id,
+                notification_type=(
+                    AINotificationType.LEARNING_PATH_UPDATED
+                ),
+
+                recommendation_id=None,
+
+                title="Learning Path Updated",
+
+                message=(
+                    "Your personalized learning path "
+                    "has been updated based on your progress."
+                ),
+
+                is_read=False,
+
+                read_at=None,
+            )
+        )
+
+    # --------------------------------------------------------
+    # Skill gap updated
+    # --------------------------------------------------------
+
+    existing_gap_notification = (
+        db.query(AINotification)
+        .filter(
+            AINotification.student_profile_id
+            == student.id,
+
+            AINotification.notification_type
+            == AINotificationType.SKILL_GAP_UPDATED,
+        )
+        .first()
+    )
+
+    if not existing_gap_notification:
+
+        db.add(
+            AINotification(
+
+                student_profile_id=student.id,
+                user_id=student.user_id,
+                notification_type=(
+                    AINotificationType.SKILL_GAP_UPDATED
+                ),
+
+                recommendation_id=None,
+
+                title="Skill Gap Updated",
+
+                message=(
+                    "Your latest learning performance "
+                    "has updated your skill-gap analysis."
+                ),
+
+                is_read=False,
+
+                read_at=None,
+            )
+        )
+
+    # --------------------------------------------------------
+    # Difficulty updated
+    # --------------------------------------------------------
+
+    existing_difficulty_notification = (
+        db.query(AINotification)
+        .filter(
+            AINotification.student_profile_id
+            == student.id,
+
+            AINotification.notification_type
+            == AINotificationType.DIFFICULTY_UPDATED,
+        )
+        .first()
+    )
+
+    if not existing_difficulty_notification:
+
+        db.add(
+            AINotification(
+
+                student_profile_id=student.id,
+                user_id=student.user_id,
+                notification_type=(
+                    AINotificationType.DIFFICULTY_UPDATED
+                ),
+
+                recommendation_id=None,
+
+                title="Learning Difficulty Updated",
+
+                message=(
+                    "Your recommended learning difficulty "
+                    "has been updated to Advanced."
+                ),
+
+                is_read=True,
+
+                read_at=datetime.utcnow(),
+            )
+        )
+
+    db.flush()
+
+
+# ============================================================
+# 15. LEARNING PATH
+# ============================================================
+
+def create_learning_path(
+    db: Session,
+    student: StudentProfile,
+):
+
+    learning_path = (
+        db.query(LearningPath)
+        .filter(
+            LearningPath.student_profile_id
+            == student.id,
+
+            LearningPath.title.like(
+                f"{SEED_PREFIX}%"
+            ),
+        )
+        .first()
+    )
+
+    if learning_path:
+
+        print(
+            "Learning path already exists. "
+            "Skipping."
+        )
+
+        return learning_path
+
+    learning_path = LearningPath(
+
+        student_profile_id=student.id,
+
+        title=(
+            f"{SEED_PREFIX} Personalized "
+            "Learning Path"
+        ),
+
+        goal=(
+            "Improve weak areas and progress "
+            "towards advanced programming skills."
+        ),
+
+        status=(
+            LearningPathStatus.ACTIVE
+        ),
+
+        generation_source=(
+            AIGenerationSource.STATIC
+        ),
+
+        generated_at=datetime.utcnow(),
+    )
+
+    db.add(learning_path)
+
+    db.flush()
+
+    return learning_path
+
+
+# ============================================================
+# 16. LEARNING PATH ITEMS
+# ============================================================
+
+def create_learning_path_items(
+    db: Session,
+    learning_path: LearningPath,
+    topics: list[Topic],
+):
+
+    existing = (
+        db.query(LearningPathItem)
+        .filter(
+            LearningPathItem.learning_path_id
+            == learning_path.id
+        )
+        .first()
+    )
+
+    if existing:
+
+        print(
+            "Learning path items already exist. "
+            "Skipping."
+        )
+
+        return
+
+    statuses = [
+        LearningPathItemStatus.COMPLETED,
+        LearningPathItemStatus.COMPLETED,
+        LearningPathItemStatus.IN_PROGRESS,
+        LearningPathItemStatus.PENDING,
+        LearningPathItemStatus.PENDING,
+    ]
+
+    for index, topic in enumerate(
+        topics[:5],
+        start=1,
+    ):
+
+        status = statuses[
+            min(
+                index - 1,
+                len(statuses) - 1,
+            )
+        ]
+
+        db.add(
+            LearningPathItem(
+
+                learning_path_id=learning_path.id,
+
+                topic_id=topic.id,
+
+                display_order=index,
+
+                status=status,
+
+                recommended_reason=(
+                    "Selected based on the student's "
+                    "adaptive profile and skill-gap analysis."
+                ),
+            )
+        )
+
+    db.flush()
+
+
+# ============================================================
+# MAIN
+# ============================================================
+
+def seed_sprint5_data():
+
+    db = SessionLocal()
+
+    try:
+
+        print()
+        print("=" * 70)
+        print("SPRINT 5 TEST DATA SEED")
+        print("=" * 70)
+
+        # ====================================================
+        # EXISTING DATA
+        # ====================================================
+
+        # ----------------------------------------------------
+        # Existing enrolled student
+        # ----------------------------------------------------
+
+        student = get_student(db)
+
+        print(
+            f"Student ID : {student.id}"
+        )
+
+        # ----------------------------------------------------
+        # Existing enrolled course
+        # ----------------------------------------------------
+
+        course = get_student_course(
+            db,
+            student.id,
+        )
+
+        print(
+            f"Course ID  : {course.id}"
+        )
+
+        # ----------------------------------------------------
+        # Existing modules
+        # ----------------------------------------------------
+
+        modules = get_modules(
+            db,
+            course.id,
+        )
+
+        if not modules:
+
+            raise RuntimeError(
+                "No modules found for the student's course."
+            )
+
+        print(
+            f"Modules    : {len(modules)}"
+        )
+
+        # ----------------------------------------------------
+        # Existing lessons
+        # ----------------------------------------------------
+
+        module_ids = [
+            module.id
+            for module in modules
+        ]
+
+        lessons = get_lessons(
+            db,
+            module_ids,
+        )
+
+        if not lessons:
+
+            raise RuntimeError(
+                "No lessons found for the student's course."
+            )
+
+        print(
+            f"Lessons    : {len(lessons)}"
+        )
+
+        # ====================================================
+        # CONTENT / TOPICS
+        # ====================================================
+
+        # ----------------------------------------------------
+        # CREATE TOPICS
+        # ----------------------------------------------------
+
+        topics = create_topics(
+            db,
+            course,
+        )
+
+        print(
+            f"Topics     : {len(topics)}"
+        )
+
+        # ----------------------------------------------------
+        # MODULE <-> TOPIC
+        # ----------------------------------------------------
+
+        create_module_topic_mappings(
+            db,
+            modules,
+            topics,
+        )
+
+        print(
+            "ModuleTopic mappings created/verified."
+        )
+
+        # ----------------------------------------------------
+        # LESSON <-> TOPIC
+        # ----------------------------------------------------
+
+        create_lesson_topic_mappings(
+            db,
+            lessons,
+            topics,
+        )
+
+        print(
+            "LessonTopic mappings created/verified."
+        )
+
+        # ====================================================
+        # SPRINT 5 DATA
+        # ====================================================
+
+        # ----------------------------------------------------
+        # Learning activities
+        # ----------------------------------------------------
+
+        create_learning_activities(
+            db,
+            student,
+            modules,
+            topics,
+        )
+
+        # ----------------------------------------------------
+        # Student adaptive profile
+        # ----------------------------------------------------
+
+        create_adaptive_profile(
+            db,
+            student,
+        )
+
+        # ----------------------------------------------------
+        # Adaptive learning history
+        # ----------------------------------------------------
+
+        create_adaptive_records(
+            db,
+            student,
+        )
+
+        # ----------------------------------------------------
+        # Skill gap analysis + items
+        # ----------------------------------------------------
+
+        create_skill_gap_analysis(
+            db,
+            student,
+            topics,
+        )
+
+        # ----------------------------------------------------
+        # AI recommendations
+        # ----------------------------------------------------
+
+        recommendations = create_recommendations(
+            db,
+            student,
+            course,
+            topics,
+            lessons,
+        )
+
+        # ----------------------------------------------------
+        # Recommendation updates
+        # ----------------------------------------------------
+
+        create_recommendation_updates(
+            db,
+            student,
+            recommendations,
+        )
+
+        # ----------------------------------------------------
+        # Notifications
+        # ----------------------------------------------------
+
+        create_notifications(
+            db,
+            student,
+            recommendations,
+        )
+
+        # ----------------------------------------------------
+        # Learning path
+        # ----------------------------------------------------
+
+        learning_path = create_learning_path(
+            db,
+            student,
+        )
+
+        # ----------------------------------------------------
+        # Learning path items
+        # ----------------------------------------------------
+
+        create_learning_path_items(
+            db,
+            learning_path,
+            topics,
+        )
+
+        # ====================================================
+        # COMMIT
+        # ====================================================
+
+        db.commit()
+
+        print()
+        print("=" * 70)
+        print("SPRINT 5 TEST DATA SEEDED SUCCESSFULLY")
+        print("=" * 70)
+
+        print(
+            f"Student ID : {student.id}"
+        )
+
+        print(
+            f"Course ID  : {course.id}"
+        )
+
+        print(
+            f"Topics     : {len(topics)}"
+        )
+
+        print("=" * 70)
+        print()
+
+    except Exception as exc:
+
+        db.rollback()
+
+        print()
+        print("=" * 70)
+        print("SPRINT 5 SEED FAILED")
+        print("=" * 70)
+
+        print(
+            f"Error: {exc}"
+        )
+
+        print("=" * 70)
+        print()
+
+        raise
+
+    finally:
+
+        db.close()
+
+
+if __name__ == "__main__":
+    seed_sprint5_data()

@@ -1,0 +1,1752 @@
+[
+  {
+    "name": "Afghanistan",
+    "iso_code": "AF",
+    "phone_code": "+93",
+    "currency_code": "AFN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Aland Islands",
+    "iso_code": "AX",
+    "phone_code": "+358",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Albania",
+    "iso_code": "AL",
+    "phone_code": "+355",
+    "currency_code": "ALL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Algeria",
+    "iso_code": "DZ",
+    "phone_code": "+213",
+    "currency_code": "DZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "American Samoa",
+    "iso_code": "AS",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Andorra",
+    "iso_code": "AD",
+    "phone_code": "+376",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Angola",
+    "iso_code": "AO",
+    "phone_code": "+244",
+    "currency_code": "AOA",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Anguilla",
+    "iso_code": "AI",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Antarctica",
+    "iso_code": "AQ",
+    "phone_code": "+672",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Antigua and Barbuda",
+    "iso_code": "AG",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Argentina",
+    "iso_code": "AR",
+    "phone_code": "+54",
+    "currency_code": "ARS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Armenia",
+    "iso_code": "AM",
+    "phone_code": "+374",
+    "currency_code": "AMD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Aruba",
+    "iso_code": "AW",
+    "phone_code": "+297",
+    "currency_code": "AWG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Australia",
+    "iso_code": "AU",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Austria",
+    "iso_code": "AT",
+    "phone_code": "+43",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Azerbaijan",
+    "iso_code": "AZ",
+    "phone_code": "+994",
+    "currency_code": "AZN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bahrain",
+    "iso_code": "BH",
+    "phone_code": "+973",
+    "currency_code": "BHD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bangladesh",
+    "iso_code": "BD",
+    "phone_code": "+880",
+    "currency_code": "BDT",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Barbados",
+    "iso_code": "BB",
+    "phone_code": "+1",
+    "currency_code": "BBD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Belarus",
+    "iso_code": "BY",
+    "phone_code": "+375",
+    "currency_code": "BYN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Belgium",
+    "iso_code": "BE",
+    "phone_code": "+32",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Belize",
+    "iso_code": "BZ",
+    "phone_code": "+501",
+    "currency_code": "BZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Benin",
+    "iso_code": "BJ",
+    "phone_code": "+229",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bermuda",
+    "iso_code": "BM",
+    "phone_code": "+1",
+    "currency_code": "BMD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bhutan",
+    "iso_code": "BT",
+    "phone_code": "+975",
+    "currency_code": "BTN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bolivia",
+    "iso_code": "BO",
+    "phone_code": "+591",
+    "currency_code": "BOB",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bonaire, Sint Eustatius and Saba",
+    "iso_code": "BQ",
+    "phone_code": "+599",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bosnia and Herzegovina",
+    "iso_code": "BA",
+    "phone_code": "+387",
+    "currency_code": "BAM",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Botswana",
+    "iso_code": "BW",
+    "phone_code": "+267",
+    "currency_code": "BWP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bouvet Island",
+    "iso_code": "BV",
+    "phone_code": "+0055",
+    "currency_code": "NOK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Brazil",
+    "iso_code": "BR",
+    "phone_code": "+55",
+    "currency_code": "BRL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "British Indian Ocean Territory",
+    "iso_code": "IO",
+    "phone_code": "+246",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Brunei",
+    "iso_code": "BN",
+    "phone_code": "+673",
+    "currency_code": "BND",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Bulgaria",
+    "iso_code": "BG",
+    "phone_code": "+359",
+    "currency_code": "BGN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Burkina Faso",
+    "iso_code": "BF",
+    "phone_code": "+226",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Burundi",
+    "iso_code": "BI",
+    "phone_code": "+257",
+    "currency_code": "BIF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cambodia",
+    "iso_code": "KH",
+    "phone_code": "+855",
+    "currency_code": "KHR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cameroon",
+    "iso_code": "CM",
+    "phone_code": "+237",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Canada",
+    "iso_code": "CA",
+    "phone_code": "+1",
+    "currency_code": "CAD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cape Verde",
+    "iso_code": "CV",
+    "phone_code": "+238",
+    "currency_code": "CVE",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cayman Islands",
+    "iso_code": "KY",
+    "phone_code": "+1",
+    "currency_code": "KYD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Central African Republic",
+    "iso_code": "CF",
+    "phone_code": "+236",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Chad",
+    "iso_code": "TD",
+    "phone_code": "+235",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Chile",
+    "iso_code": "CL",
+    "phone_code": "+56",
+    "currency_code": "CLP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "China",
+    "iso_code": "CN",
+    "phone_code": "+86",
+    "currency_code": "CNY",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Christmas Island",
+    "iso_code": "CX",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cocos (Keeling) Islands",
+    "iso_code": "CC",
+    "phone_code": "+61",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Colombia",
+    "iso_code": "CO",
+    "phone_code": "+57",
+    "currency_code": "COP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Comoros",
+    "iso_code": "KM",
+    "phone_code": "+269",
+    "currency_code": "KMF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Congo",
+    "iso_code": "CG",
+    "phone_code": "+242",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cook Islands",
+    "iso_code": "CK",
+    "phone_code": "+682",
+    "currency_code": "NZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Costa Rica",
+    "iso_code": "CR",
+    "phone_code": "+506",
+    "currency_code": "CRC",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Croatia",
+    "iso_code": "HR",
+    "phone_code": "+385",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cuba",
+    "iso_code": "CU",
+    "phone_code": "+53",
+    "currency_code": "CUP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Curaçao",
+    "iso_code": "CW",
+    "phone_code": "+599",
+    "currency_code": "ANG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Cyprus",
+    "iso_code": "CY",
+    "phone_code": "+357",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Czech Republic",
+    "iso_code": "CZ",
+    "phone_code": "+420",
+    "currency_code": "CZK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Democratic Republic of the Congo",
+    "iso_code": "CD",
+    "phone_code": "+243",
+    "currency_code": "CDF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Denmark",
+    "iso_code": "DK",
+    "phone_code": "+45",
+    "currency_code": "DKK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Djibouti",
+    "iso_code": "DJ",
+    "phone_code": "+253",
+    "currency_code": "DJF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Dominica",
+    "iso_code": "DM",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Dominican Republic",
+    "iso_code": "DO",
+    "phone_code": "+1",
+    "currency_code": "DOP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ecuador",
+    "iso_code": "EC",
+    "phone_code": "+593",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Egypt",
+    "iso_code": "EG",
+    "phone_code": "+20",
+    "currency_code": "EGP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "El Salvador",
+    "iso_code": "SV",
+    "phone_code": "+503",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Equatorial Guinea",
+    "iso_code": "GQ",
+    "phone_code": "+240",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Eritrea",
+    "iso_code": "ER",
+    "phone_code": "+291",
+    "currency_code": "ERN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Estonia",
+    "iso_code": "EE",
+    "phone_code": "+372",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Eswatini",
+    "iso_code": "SZ",
+    "phone_code": "+268",
+    "currency_code": "SZL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ethiopia",
+    "iso_code": "ET",
+    "phone_code": "+251",
+    "currency_code": "ETB",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Falkland Islands",
+    "iso_code": "FK",
+    "phone_code": "+500",
+    "currency_code": "FKP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Faroe Islands",
+    "iso_code": "FO",
+    "phone_code": "+298",
+    "currency_code": "DKK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Fiji Islands",
+    "iso_code": "FJ",
+    "phone_code": "+679",
+    "currency_code": "FJD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Finland",
+    "iso_code": "FI",
+    "phone_code": "+358",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "France",
+    "iso_code": "FR",
+    "phone_code": "+33",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "French Guiana",
+    "iso_code": "GF",
+    "phone_code": "+594",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "French Polynesia",
+    "iso_code": "PF",
+    "phone_code": "+689",
+    "currency_code": "XPF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "French Southern Territories",
+    "iso_code": "TF",
+    "phone_code": "+262",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Gabon",
+    "iso_code": "GA",
+    "phone_code": "+241",
+    "currency_code": "XAF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Georgia",
+    "iso_code": "GE",
+    "phone_code": "+995",
+    "currency_code": "GEL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Germany",
+    "iso_code": "DE",
+    "phone_code": "+49",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ghana",
+    "iso_code": "GH",
+    "phone_code": "+233",
+    "currency_code": "GHS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Gibraltar",
+    "iso_code": "GI",
+    "phone_code": "+350",
+    "currency_code": "GIP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Greece",
+    "iso_code": "GR",
+    "phone_code": "+30",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Greenland",
+    "iso_code": "GL",
+    "phone_code": "+299",
+    "currency_code": "DKK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Grenada",
+    "iso_code": "GD",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guadeloupe",
+    "iso_code": "GP",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guam",
+    "iso_code": "GU",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guatemala",
+    "iso_code": "GT",
+    "phone_code": "+502",
+    "currency_code": "GTQ",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guernsey",
+    "iso_code": "GG",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guinea",
+    "iso_code": "GN",
+    "phone_code": "+224",
+    "currency_code": "GNF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guinea-Bissau",
+    "iso_code": "GW",
+    "phone_code": "+245",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Guyana",
+    "iso_code": "GY",
+    "phone_code": "+592",
+    "currency_code": "GYD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Haiti",
+    "iso_code": "HT",
+    "phone_code": "+509",
+    "currency_code": "HTG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Heard Island and McDonald Islands",
+    "iso_code": "HM",
+    "phone_code": "+672",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Honduras",
+    "iso_code": "HN",
+    "phone_code": "+504",
+    "currency_code": "HNL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Hong Kong S.A.R.",
+    "iso_code": "HK",
+    "phone_code": "+852",
+    "currency_code": "HKD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Hungary",
+    "iso_code": "HU",
+    "phone_code": "+36",
+    "currency_code": "HUF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Iceland",
+    "iso_code": "IS",
+    "phone_code": "+354",
+    "currency_code": "ISK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "India",
+    "iso_code": "IN",
+    "phone_code": "+91",
+    "currency_code": "INR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Indonesia",
+    "iso_code": "ID",
+    "phone_code": "+62",
+    "currency_code": "IDR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Iran",
+    "iso_code": "IR",
+    "phone_code": "+98",
+    "currency_code": "IRR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Iraq",
+    "iso_code": "IQ",
+    "phone_code": "+964",
+    "currency_code": "IQD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ireland",
+    "iso_code": "IE",
+    "phone_code": "+353",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Israel",
+    "iso_code": "IL",
+    "phone_code": "+972",
+    "currency_code": "ILS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Italy",
+    "iso_code": "IT",
+    "phone_code": "+39",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ivory Coast",
+    "iso_code": "CI",
+    "phone_code": "+225",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Jamaica",
+    "iso_code": "JM",
+    "phone_code": "+1",
+    "currency_code": "JMD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Japan",
+    "iso_code": "JP",
+    "phone_code": "+81",
+    "currency_code": "JPY",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Jersey",
+    "iso_code": "JE",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Jordan",
+    "iso_code": "JO",
+    "phone_code": "+962",
+    "currency_code": "JOD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kazakhstan",
+    "iso_code": "KZ",
+    "phone_code": "+7",
+    "currency_code": "KZT",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kenya",
+    "iso_code": "KE",
+    "phone_code": "+254",
+    "currency_code": "KES",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kiribati",
+    "iso_code": "KI",
+    "phone_code": "+686",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kosovo",
+    "iso_code": "XK",
+    "phone_code": "+383",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kuwait",
+    "iso_code": "KW",
+    "phone_code": "+965",
+    "currency_code": "KWD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Kyrgyzstan",
+    "iso_code": "KG",
+    "phone_code": "+996",
+    "currency_code": "KGS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Laos",
+    "iso_code": "LA",
+    "phone_code": "+856",
+    "currency_code": "LAK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Latvia",
+    "iso_code": "LV",
+    "phone_code": "+371",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Lebanon",
+    "iso_code": "LB",
+    "phone_code": "+961",
+    "currency_code": "LBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Lesotho",
+    "iso_code": "LS",
+    "phone_code": "+266",
+    "currency_code": "LSL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Liberia",
+    "iso_code": "LR",
+    "phone_code": "+231",
+    "currency_code": "LRD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Libya",
+    "iso_code": "LY",
+    "phone_code": "+218",
+    "currency_code": "LYD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Liechtenstein",
+    "iso_code": "LI",
+    "phone_code": "+423",
+    "currency_code": "CHF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Lithuania",
+    "iso_code": "LT",
+    "phone_code": "+370",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Luxembourg",
+    "iso_code": "LU",
+    "phone_code": "+352",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Macau S.A.R.",
+    "iso_code": "MO",
+    "phone_code": "+853",
+    "currency_code": "MOP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Madagascar",
+    "iso_code": "MG",
+    "phone_code": "+261",
+    "currency_code": "MGA",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Malawi",
+    "iso_code": "MW",
+    "phone_code": "+265",
+    "currency_code": "MWK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Malaysia",
+    "iso_code": "MY",
+    "phone_code": "+60",
+    "currency_code": "MYR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Maldives",
+    "iso_code": "MV",
+    "phone_code": "+960",
+    "currency_code": "MVR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mali",
+    "iso_code": "ML",
+    "phone_code": "+223",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Malta",
+    "iso_code": "MT",
+    "phone_code": "+356",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Man (Isle of)",
+    "iso_code": "IM",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Marshall Islands",
+    "iso_code": "MH",
+    "phone_code": "+692",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Martinique",
+    "iso_code": "MQ",
+    "phone_code": "+596",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mauritania",
+    "iso_code": "MR",
+    "phone_code": "+222",
+    "currency_code": "MRU",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mauritius",
+    "iso_code": "MU",
+    "phone_code": "+230",
+    "currency_code": "MUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mayotte",
+    "iso_code": "YT",
+    "phone_code": "+262",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mexico",
+    "iso_code": "MX",
+    "phone_code": "+52",
+    "currency_code": "MXN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Micronesia",
+    "iso_code": "FM",
+    "phone_code": "+691",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Moldova",
+    "iso_code": "MD",
+    "phone_code": "+373",
+    "currency_code": "MDL",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Monaco",
+    "iso_code": "MC",
+    "phone_code": "+377",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mongolia",
+    "iso_code": "MN",
+    "phone_code": "+976",
+    "currency_code": "MNT",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Montenegro",
+    "iso_code": "ME",
+    "phone_code": "+382",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Montserrat",
+    "iso_code": "MS",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Morocco",
+    "iso_code": "MA",
+    "phone_code": "+212",
+    "currency_code": "MAD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Mozambique",
+    "iso_code": "MZ",
+    "phone_code": "+258",
+    "currency_code": "MZN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Myanmar",
+    "iso_code": "MM",
+    "phone_code": "+95",
+    "currency_code": "MMK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Namibia",
+    "iso_code": "NA",
+    "phone_code": "+264",
+    "currency_code": "NAD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Nauru",
+    "iso_code": "NR",
+    "phone_code": "+674",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Nepal",
+    "iso_code": "NP",
+    "phone_code": "+977",
+    "currency_code": "NPR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Netherlands",
+    "iso_code": "NL",
+    "phone_code": "+31",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "New Caledonia",
+    "iso_code": "NC",
+    "phone_code": "+687",
+    "currency_code": "XPF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "New Zealand",
+    "iso_code": "NZ",
+    "phone_code": "+64",
+    "currency_code": "NZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Nicaragua",
+    "iso_code": "NI",
+    "phone_code": "+505",
+    "currency_code": "NIO",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Niger",
+    "iso_code": "NE",
+    "phone_code": "+227",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Nigeria",
+    "iso_code": "NG",
+    "phone_code": "+234",
+    "currency_code": "NGN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Niue",
+    "iso_code": "NU",
+    "phone_code": "+683",
+    "currency_code": "NZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Norfolk Island",
+    "iso_code": "NF",
+    "phone_code": "+672",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "North Korea",
+    "iso_code": "KP",
+    "phone_code": "+850",
+    "currency_code": "KPW",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "North Macedonia",
+    "iso_code": "MK",
+    "phone_code": "+389",
+    "currency_code": "MKD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Northern Mariana Islands",
+    "iso_code": "MP",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Norway",
+    "iso_code": "NO",
+    "phone_code": "+47",
+    "currency_code": "NOK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Oman",
+    "iso_code": "OM",
+    "phone_code": "+968",
+    "currency_code": "OMR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Pakistan",
+    "iso_code": "PK",
+    "phone_code": "+92",
+    "currency_code": "PKR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Palau",
+    "iso_code": "PW",
+    "phone_code": "+680",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Palestinian Territory Occupied",
+    "iso_code": "PS",
+    "phone_code": "+970",
+    "currency_code": "ILS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Panama",
+    "iso_code": "PA",
+    "phone_code": "+507",
+    "currency_code": "PAB",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Papua New Guinea",
+    "iso_code": "PG",
+    "phone_code": "+675",
+    "currency_code": "PGK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Paraguay",
+    "iso_code": "PY",
+    "phone_code": "+595",
+    "currency_code": "PYG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Peru",
+    "iso_code": "PE",
+    "phone_code": "+51",
+    "currency_code": "PEN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Philippines",
+    "iso_code": "PH",
+    "phone_code": "+63",
+    "currency_code": "PHP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Pitcairn Island",
+    "iso_code": "PN",
+    "phone_code": "+870",
+    "currency_code": "NZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Poland",
+    "iso_code": "PL",
+    "phone_code": "+48",
+    "currency_code": "PLN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Portugal",
+    "iso_code": "PT",
+    "phone_code": "+351",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Puerto Rico",
+    "iso_code": "PR",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Qatar",
+    "iso_code": "QA",
+    "phone_code": "+974",
+    "currency_code": "QAR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Reunion",
+    "iso_code": "RE",
+    "phone_code": "+262",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Romania",
+    "iso_code": "RO",
+    "phone_code": "+40",
+    "currency_code": "RON",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Russia",
+    "iso_code": "RU",
+    "phone_code": "+7",
+    "currency_code": "RUB",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Rwanda",
+    "iso_code": "RW",
+    "phone_code": "+250",
+    "currency_code": "RWF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint Helena",
+    "iso_code": "SH",
+    "phone_code": "+290",
+    "currency_code": "SHP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint Kitts and Nevis",
+    "iso_code": "KN",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint Lucia",
+    "iso_code": "LC",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint Pierre and Miquelon",
+    "iso_code": "PM",
+    "phone_code": "+508",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint Vincent and the Grenadines",
+    "iso_code": "VC",
+    "phone_code": "+1",
+    "currency_code": "XCD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint-Barthelemy",
+    "iso_code": "BL",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saint-Martin (French part)",
+    "iso_code": "MF",
+    "phone_code": "+590",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Samoa",
+    "iso_code": "WS",
+    "phone_code": "+685",
+    "currency_code": "WST",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "San Marino",
+    "iso_code": "SM",
+    "phone_code": "+378",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sao Tome and Principe",
+    "iso_code": "ST",
+    "phone_code": "+239",
+    "currency_code": "STN",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Saudi Arabia",
+    "iso_code": "SA",
+    "phone_code": "+966",
+    "currency_code": "SAR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Senegal",
+    "iso_code": "SN",
+    "phone_code": "+221",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Serbia",
+    "iso_code": "RS",
+    "phone_code": "+381",
+    "currency_code": "RSD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Seychelles",
+    "iso_code": "SC",
+    "phone_code": "+248",
+    "currency_code": "SCR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sierra Leone",
+    "iso_code": "SL",
+    "phone_code": "+232",
+    "currency_code": "SLE",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Singapore",
+    "iso_code": "SG",
+    "phone_code": "+65",
+    "currency_code": "SGD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sint Maarten (Dutch part)",
+    "iso_code": "SX",
+    "phone_code": "+1721",
+    "currency_code": "ANG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Slovakia",
+    "iso_code": "SK",
+    "phone_code": "+421",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Slovenia",
+    "iso_code": "SI",
+    "phone_code": "+386",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Solomon Islands",
+    "iso_code": "SB",
+    "phone_code": "+677",
+    "currency_code": "SBD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Somalia",
+    "iso_code": "SO",
+    "phone_code": "+252",
+    "currency_code": "SOS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "South Africa",
+    "iso_code": "ZA",
+    "phone_code": "+27",
+    "currency_code": "ZAR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "South Georgia",
+    "iso_code": "GS",
+    "phone_code": "+500",
+    "currency_code": "GBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "South Korea",
+    "iso_code": "KR",
+    "phone_code": "+82",
+    "currency_code": "KRW",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "South Sudan",
+    "iso_code": "SS",
+    "phone_code": "+211",
+    "currency_code": "SSP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Spain",
+    "iso_code": "ES",
+    "phone_code": "+34",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sri Lanka",
+    "iso_code": "LK",
+    "phone_code": "+94",
+    "currency_code": "LKR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sudan",
+    "iso_code": "SD",
+    "phone_code": "+249",
+    "currency_code": "SDG",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Suriname",
+    "iso_code": "SR",
+    "phone_code": "+597",
+    "currency_code": "SRD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Svalbard and Jan Mayen Islands",
+    "iso_code": "SJ",
+    "phone_code": "+47",
+    "currency_code": "NOK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Sweden",
+    "iso_code": "SE",
+    "phone_code": "+46",
+    "currency_code": "SEK",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Switzerland",
+    "iso_code": "CH",
+    "phone_code": "+41",
+    "currency_code": "CHF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Syria",
+    "iso_code": "SY",
+    "phone_code": "+963",
+    "currency_code": "SYP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Taiwan",
+    "iso_code": "TW",
+    "phone_code": "+886",
+    "currency_code": "TWD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tajikistan",
+    "iso_code": "TJ",
+    "phone_code": "+992",
+    "currency_code": "TJS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tanzania",
+    "iso_code": "TZ",
+    "phone_code": "+255",
+    "currency_code": "TZS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Thailand",
+    "iso_code": "TH",
+    "phone_code": "+66",
+    "currency_code": "THB",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "The Bahamas",
+    "iso_code": "BS",
+    "phone_code": "+1",
+    "currency_code": "BSD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "The Gambia",
+    "iso_code": "GM",
+    "phone_code": "+220",
+    "currency_code": "GMD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Timor-Leste",
+    "iso_code": "TL",
+    "phone_code": "+670",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Togo",
+    "iso_code": "TG",
+    "phone_code": "+228",
+    "currency_code": "XOF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tokelau",
+    "iso_code": "TK",
+    "phone_code": "+690",
+    "currency_code": "NZD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tonga",
+    "iso_code": "TO",
+    "phone_code": "+676",
+    "currency_code": "TOP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Trinidad and Tobago",
+    "iso_code": "TT",
+    "phone_code": "+1",
+    "currency_code": "TTD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tunisia",
+    "iso_code": "TN",
+    "phone_code": "+216",
+    "currency_code": "TND",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Turkey",
+    "iso_code": "TR",
+    "phone_code": "+90",
+    "currency_code": "TRY",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Turkmenistan",
+    "iso_code": "TM",
+    "phone_code": "+993",
+    "currency_code": "TMT",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Turks and Caicos Islands",
+    "iso_code": "TC",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Tuvalu",
+    "iso_code": "TV",
+    "phone_code": "+688",
+    "currency_code": "AUD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Uganda",
+    "iso_code": "UG",
+    "phone_code": "+256",
+    "currency_code": "UGX",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Ukraine",
+    "iso_code": "UA",
+    "phone_code": "+380",
+    "currency_code": "UAH",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "United Arab Emirates",
+    "iso_code": "AE",
+    "phone_code": "+971",
+    "currency_code": "AED",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "United Kingdom",
+    "iso_code": "GB",
+    "phone_code": "+44",
+    "currency_code": "GBP",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "United States",
+    "iso_code": "US",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "United States Minor Outlying Islands",
+    "iso_code": "UM",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Uruguay",
+    "iso_code": "UY",
+    "phone_code": "+598",
+    "currency_code": "UYU",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Uzbekistan",
+    "iso_code": "UZ",
+    "phone_code": "+998",
+    "currency_code": "UZS",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Vanuatu",
+    "iso_code": "VU",
+    "phone_code": "+678",
+    "currency_code": "VUV",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Vatican City State (Holy See)",
+    "iso_code": "VA",
+    "phone_code": "+379",
+    "currency_code": "EUR",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Venezuela",
+    "iso_code": "VE",
+    "phone_code": "+58",
+    "currency_code": "VES",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Vietnam",
+    "iso_code": "VN",
+    "phone_code": "+84",
+    "currency_code": "VND",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Virgin Islands (British)",
+    "iso_code": "VG",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Virgin Islands (US)",
+    "iso_code": "VI",
+    "phone_code": "+1",
+    "currency_code": "USD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Wallis and Futuna Islands",
+    "iso_code": "WF",
+    "phone_code": "+681",
+    "currency_code": "XPF",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Western Sahara",
+    "iso_code": "EH",
+    "phone_code": "+212",
+    "currency_code": "MAD",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Yemen",
+    "iso_code": "YE",
+    "phone_code": "+967",
+    "currency_code": "YER",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Zambia",
+    "iso_code": "ZM",
+    "phone_code": "+260",
+    "currency_code": "ZMW",
+    "tax_rate": 0.0
+  },
+  {
+    "name": "Zimbabwe",
+    "iso_code": "ZW",
+    "phone_code": "+263",
+    "currency_code": "ZWG",
+    "tax_rate": 0.0
+  }
+]

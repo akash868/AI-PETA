@@ -1,0 +1,82 @@
+# Keep local-only files out of the build context and the image.
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+# Settings reach the container at runtime via docker-compose env_file, so the
+# secrets file is not baked into an image layer. uploads/ stays: the app
+# serves those files from inside the container.
+.env
+=======
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Git
+.git/
+.gitignore
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+
+# Tests and development
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+README.md
+*.md
+
+# Logs
+*.log
+logs/
+
+# Node/frontend files if not required by backend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Large local data
+data/
+datasets/
+models/
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
